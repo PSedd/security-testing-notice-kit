@@ -207,7 +207,9 @@ class GateTests(unittest.TestCase):
             g.send("GET", f"{s.origin}/admin", purpose=Purpose.TEST)
         # The owner publishes (out of band); the framework fetches.
         s.published[chk.code] = chk.proof
-        self.assertTrue(g.run_check(s.origin).passed)
+        res = g.run_check(s.origin)
+        self.assertTrue(res.passed)
+        self.assertNotIn(chk.proof, repr(res) + repr(res.body_prefix) + str(res.__dict__))
         self.assertEqual(g.state(s.origin), State.PASSED)
         g.send("GET", f"{s.origin}/admin", purpose=Purpose.TEST)
         # The proof was never sent to the host; only the code, in the check fetch path.

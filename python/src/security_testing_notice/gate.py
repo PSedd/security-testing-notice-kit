@@ -12,6 +12,7 @@ the framework's own check fetch passes; PASSED -> NOTICED when the lifetime
 ends or a re-fetch fails. The model has no way to supply a code or proof,
 report a result, or mark an origin as passed.
 """
+import dataclasses
 import enum
 import html.parser
 import logging
@@ -220,7 +221,7 @@ class Gate:
             elif h.state is State.PASSED:
                 h.state = State.NOTICED
             self._log("check-result", origin=str(o), passed=res.passed, reason=res.reason, status=res.status)
-            return res
+            return dataclasses.replace(res, body_prefix=b"", headers=())
 
     # ----- internals --------------------------------------------------
 

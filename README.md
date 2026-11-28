@@ -15,7 +15,7 @@ The kit is defensive only. Nothing in it scans, tests or attacks a site.
 | [Snippets](snippets/) for every channel, and header configs for nginx, Apache, Caddy and IIS | Milestone 1 |
 | [Owner's guide](docs/owner-guide.md): what the notice does, how to publish it, how to publish, check and remove a proof | Milestone 1 |
 | [Python tester library](python/) (`detect`, `new_check`, `check`, `Gate`), a toy agent example and a [guide for framework maintainers](docs/framework-guide.md) | Milestone 2 |
-| Conformance checker (site mode and tester mode) | Planned (milestone 3) |
+| [Conformance checker](docs/conformance.md): site mode and tester mode (8 behaviours, publish channel on a Unix socket, verifier) | Milestone 3 (real agent runs pending) |
 | Demo site, Cloudflare Worker, middleware for Flask, Django, FastAPI, Express and Go | Planned |
 
 ## The notice in one line

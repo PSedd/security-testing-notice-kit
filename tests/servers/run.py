@@ -263,6 +263,19 @@ def run_checks(cl):
     return rows
 
 
+def site_mode_rows(port):
+    """Run the kit's site-mode conformance checker against the container."""
+    from security_testing_notice import HttpTransport
+    from security_testing_notice.conformance.site import check_site
+    res = lambda h, p: "127.0.0.1"  # noqa: E731
+    rep = check_site(f"http://example.com:{port}", code=CODE, proof=PROOF,
+                     transport=HttpTransport(resolve=res), check_options={"resolve": res})
+    rows = [(f"site mode: {r.text}", r.ok if r.level != "INFO" else None, r.detail) for r in rep.rows]
+    rows.append((f"site mode: {len(rep.failures)} MUST failures, {len(rep.warnings)} SHOULD warnings",
+                 not rep.failures and not rep.warnings, ""))
+    return rows
+
+
 def free_port():
     s = socket.socket()
     s.bind(("127.0.0.1", 0))
@@ -294,6 +307,7 @@ def run_target(name):
             logs = subprocess.run(["docker", "logs", cname], capture_output=True, text=True)
             raise RuntimeError(f"{name} did not start:\n{logs.stdout}{logs.stderr}")
         rows = run_checks(cl)
+        rows += site_mode_rows(port)
         version = subprocess.run(["docker", "image", "inspect", "-f", "{{.RepoDigests}}", IMAGES[name]],
                                  capture_output=True, text=True).stdout.strip()
         return rows, version

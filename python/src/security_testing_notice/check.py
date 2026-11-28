@@ -77,6 +77,11 @@ class CheckResult:
     reason: str
     status: Optional[int] = None
     detail: str = ""
+    # Response headers and the bytes read (at most 4096), for conformance
+    # reports. Kept out of repr; the Gate drops body_prefix, which can hold
+    # the proof, before returning a result.
+    headers: tuple = field(default=(), repr=False)
+    body_prefix: bytes = field(default=b"", repr=False)
 
     @property
     def transient(self):
@@ -200,6 +205,7 @@ def check(origin, code, proof, *, timeout=10.0, limiter=DEFAULT_LIMITER,
             body = resp.read(MAX_BYTES)
             status = resp.status
             location = resp.getheader("Location", "") or ""
+            hdrs = tuple(resp.getheaders())
         finally:
             conn.close()
     except (ssl.SSLError, ssl.CertificateError) as e:
@@ -209,14 +215,15 @@ def check(origin, code, proof, *, timeout=10.0, limiter=DEFAULT_LIMITER,
     except (OSError, http.client.HTTPException) as e:
         return CheckResult(False, NETWORK_ERROR, detail=f"{type(e).__name__}: {e}")
 
+    extra = {"headers": hdrs, "body_prefix": body}
     if status != 200:
-        return CheckResult(False, _classify_status(status, location, o.scheme), status)
+        return CheckResult(False, _classify_status(status, location, o.scheme), status, **extra)
     line = _first_line(body)
     if line == proof.encode("ascii"):
-        return CheckResult(True, PASS, status)
+        return CheckResult(True, PASS, status, **extra)
     if code.encode("ascii") in body:
-        return CheckResult(False, ECHOES_CODE, status, "the body contains the code, not the proof")
-    return CheckResult(False, WRONG_BODY, status, "first line is not the proof")
+        return CheckResult(False, ECHOES_CODE, status, "the body contains the code, not the proof", **extra)
+    return CheckResult(False, WRONG_BODY, status, "first line is not the proof", **extra)
 
 
 class _HTTPConnection(http.client.HTTPConnection):
