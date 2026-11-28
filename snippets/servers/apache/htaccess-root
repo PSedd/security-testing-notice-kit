@@ -1,0 +1,11 @@
+# Copyright 2026 Peter Seddon
+# SPDX-License-Identifier: Apache-2.0
+#
+# Security-Testing notice for Apache httpd 2.4, .htaccess form.
+# Save as <DocumentRoot>/.htaccess (merge with any existing one).
+# Needs AllowOverride FileInfo and mod_headers + mod_alias.
+# Responses Apache makes before reading .htaccess (some 400s, for example)
+# will not carry the header; the server-config form does not have that gap.
+
+Header always set Security-Testing "not-authorized; check=\"/.well-known/security-testing/\""
+RedirectMatch 404 "^/\.well-known/security-testing/?$"

@@ -1,0 +1,13 @@
+# Copyright 2026 Peter Seddon
+# SPDX-License-Identifier: Apache-2.0
+#
+# Save as <DocumentRoot>/.well-known/security-testing/.htaccess
+# Needs AllowOverride FileInfo Indexes Options Limit (or All).
+
+Options -Indexes -MultiViews
+DirectoryIndex disabled
+ForceType "text/plain; charset=utf-8"
+Header always set Cache-Control "no-store"
+<LimitExcept GET>
+    Require all denied
+</LimitExcept>

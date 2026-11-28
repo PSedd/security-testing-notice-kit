@@ -1,0 +1,1 @@
+Security-Testing: not-authorized; check=https://example.com/.well-known/security-testing/

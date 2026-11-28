@@ -1,0 +1,1 @@
+/* Security testing of this site is not authorized: no tester's check has been published under /.well-known/security-testing/. The tester picks two random values; the owner publishes the second at the address named by the first. Only a 200 whose first line is the second value means authorized; anything else, a 404 included, means not authorized. */

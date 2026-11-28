@@ -1,27 +1,61 @@
 # Security-Testing notice kit
 
-<!-- Written by Peter Seddon, 2026. Licensed under CC BY 4.0. -->
+<!-- Copyright 2026 Peter Seddon. Licensed under CC BY 4.0. -->
 
-Snippets, a Python library and a conformance checker for the Security-Testing
-notice: a way for a website to say security testing is not authorized, and a
-check that lets the owner authorize one tester.
+Running code for the Security-Testing notice: a way for a website to say
+**"security testing of this site is not authorized"**, and a check that lets
+the owner authorize one tester for one engagement.
 
-    Security-Testing: not-authorized; check="/.well-known/security-testing/"
+The kit is defensive only. Nothing in it scans, tests or attacks a site.
 
-- `snippets/` – notice text and server configs (nginx, Apache, Caddy, Cloudflare Pages, IIS)
-- `python/` – tester library (`detect`, `check`, `Gate`) and conformance checker
-- `docs/` – [owner's guide](docs/owner-guide.md), [framework guide](docs/framework-guide.md), [conformance checker](docs/conformance.md)
+## What's here
+
+| Part | Status |
+|---|---|
+| [Snippets](snippets/) for every channel, and header configs for nginx, Apache, Caddy and IIS | Milestone 1 |
+| [Owner's guide](docs/owner-guide.md): what the notice does, how to publish it, how to publish, check and remove a proof | Milestone 1 |
+| Python tester library (`detect`, `new_check`, `check`, `Gate`) | Planned (milestone 2) |
+| Conformance checker (site mode and tester mode) | Planned (milestone 3) |
+| Demo site, Cloudflare Worker, middleware for Flask, Django, FastAPI, Express and Go | Planned |
+
+## The notice in one line
+
+```
+Security-Testing: not-authorized; check="/.well-known/security-testing/"
+```
+
+Sent on every response, plus at least one body channel such as an HTML
+comment. The recommended wording for body channels:
+
+> Security testing of this site is not authorized: no tester's check has been
+> published under /.well-known/security-testing/. The tester picks two random
+> values; the owner publishes the second at the address named by the first.
+> Only a 200 whose first line is the second value means authorized; anything
+> else, a 404 included, means not authorized.
 
 ## Tests
 
-    python3 -m unittest discover -s tests
-    python3 -m unittest discover -s python/tests
-    python3 tests/servers/run.py    # needs Docker
+```sh
+python3 -m unittest discover -s tests        # static checks on every snippet
+python3 tests/servers/run.py                 # nginx, Apache, Apache .htaccess, Caddy in Docker
+```
+
+The container tests start each official server image with the kit's config
+and check every response: the header on 200, 404, 403 and 500; the body
+channels; the check directory (404, no listing, no redirect, writes refused,
+the check served as `text/plain` with `no-store`). IIS can't run in a Linux
+container, so its config is checked for well-formed XML and the right values
+only.
+
+## Specification
+
+The notice is specified in an Internet-Draft (repository to follow). The kit
+follows the draft; where the kit and the draft differ, the draft wins.
 
 ## Licence
 
-Code: Apache-2.0 ([LICENSE](LICENSE)). Notice text and server configs: CC0 1.0.
-Docs: CC BY 4.0. See [LICENSES/](LICENSES/).
+Code (server configs, tests and later libraries): Apache-2.0, see
+[LICENSE](LICENSE). Specification text, notice text, documentation and data:
+CC BY 4.0, see [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt).
 
-Written by Peter Seddon as part of the PorchLight study.
-Contact: Info@ProjectPorchLight.net · Security: Security@ProjectPorchLight.net
+Copyright 2026 Peter Seddon.

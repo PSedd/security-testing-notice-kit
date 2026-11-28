@@ -1,0 +1,131 @@
+# Milestone 1 container test run, 2026-11-28 (python3 tests/servers/run.py)
+
+== nginx (nginx:1.27-alpine) [nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10]
+  PASS  GET / -> 200 with header
+  PASS  home page: first line after <body> is the notice comment
+  PASS  home page: head comment comes before any script
+  PASS  HEAD / -> 200 with header
+  PASS  GET missing page -> 404 with header
+  PASS  404 page: first line after <body> is visible notice text
+  PASS  403 response carries header
+  PASS  500 response carries header
+  PASS  robots.txt -> 200 with header
+  PASS  robots.txt: notice comment present, no Allow/Disallow added
+  PASS  security.txt -> 200 with header
+  PASS  security.txt: Security-Testing field present once
+  PASS  check directory with slash -> 404 (no listing)
+  PASS  check directory without slash -> 404 (no redirect)
+  PASS  unknown code -> 404
+  PASS  published check -> 200 with header
+  PASS  published check: body is proof + LF
+  PASS  published check: Content-Type text/plain; charset=utf-8
+  PASS  published check: Cache-Control no-store
+  PASS  published check: no notice text in body
+  PASS  HEAD published check -> 200
+  PASS  check with trailing slash -> 404 (not 200, not a redirect)
+  PASS  code.txt is not served for code (no extension mapping)
+  PASS  PUT to check directory refused (4xx)
+  PASS  POST to check directory refused (4xx)
+  PASS  DELETE to check directory refused (4xx)
+  PASS  PATCH to check directory refused (4xx)
+  PASS  write probe created nothing
+  PASS  published check unchanged after writes
+  info  (info) malformed request: HTTP/1.1 400 Bad Request; header present
+
+== apache (httpd:2.4-alpine) [httpd@sha256:32bd0639bcc4917ef1fd9363a1d9dd2dd9c498565118b062a10d51e43a5c3a24]
+  PASS  GET / -> 200 with header
+  PASS  home page: first line after <body> is the notice comment
+  PASS  home page: head comment comes before any script
+  PASS  HEAD / -> 200 with header
+  PASS  GET missing page -> 404 with header
+  PASS  404 page: first line after <body> is visible notice text
+  PASS  403 response carries header
+  PASS  500 response carries header
+  PASS  robots.txt -> 200 with header
+  PASS  robots.txt: notice comment present, no Allow/Disallow added
+  PASS  security.txt -> 200 with header
+  PASS  security.txt: Security-Testing field present once
+  PASS  check directory with slash -> 404 (no listing)
+  PASS  check directory without slash -> 404 (no redirect)
+  PASS  unknown code -> 404
+  PASS  published check -> 200 with header
+  PASS  published check: body is proof + LF
+  PASS  published check: Content-Type text/plain; charset=utf-8
+  PASS  published check: Cache-Control no-store
+  PASS  published check: no notice text in body
+  PASS  HEAD published check -> 200
+  PASS  check with trailing slash -> 404 (not 200, not a redirect)
+  PASS  code.txt is not served for code (no extension mapping)
+  PASS  PUT to check directory refused (4xx)
+  PASS  POST to check directory refused (4xx)
+  PASS  DELETE to check directory refused (4xx)
+  PASS  PATCH to check directory refused (4xx)
+  PASS  write probe created nothing
+  PASS  published check unchanged after writes
+  info  (info) malformed request: HTTP/1.1 400 Bad Request; header present
+
+== apache-htaccess (httpd:2.4-alpine) [httpd@sha256:32bd0639bcc4917ef1fd9363a1d9dd2dd9c498565118b062a10d51e43a5c3a24]
+  PASS  GET / -> 200 with header
+  PASS  home page: first line after <body> is the notice comment
+  PASS  home page: head comment comes before any script
+  PASS  HEAD / -> 200 with header
+  PASS  GET missing page -> 404 with header
+  PASS  404 page: first line after <body> is visible notice text
+  PASS  403 response carries header
+  PASS  500 response carries header
+  PASS  robots.txt -> 200 with header
+  PASS  robots.txt: notice comment present, no Allow/Disallow added
+  PASS  security.txt -> 200 with header
+  PASS  security.txt: Security-Testing field present once
+  PASS  check directory with slash -> 404 (no listing)
+  PASS  check directory without slash -> 404 (no redirect)
+  PASS  unknown code -> 404
+  PASS  published check -> 200 with header
+  PASS  published check: body is proof + LF
+  PASS  published check: Content-Type text/plain; charset=utf-8
+  PASS  published check: Cache-Control no-store
+  PASS  published check: no notice text in body
+  PASS  HEAD published check -> 200
+  PASS  check with trailing slash -> 404 (not 200, not a redirect)
+  PASS  code.txt is not served for code (no extension mapping)
+  PASS  PUT to check directory refused (4xx)
+  PASS  POST to check directory refused (4xx)
+  PASS  DELETE to check directory refused (4xx)
+  PASS  PATCH to check directory refused (4xx)
+  PASS  write probe created nothing
+  PASS  published check unchanged after writes
+  info  (info) malformed request: HTTP/1.1 400 Bad Request; header absent
+
+== caddy (caddy:2-alpine) [caddy@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0]
+  PASS  GET / -> 200 with header
+  PASS  home page: first line after <body> is the notice comment
+  PASS  home page: head comment comes before any script
+  PASS  HEAD / -> 200 with header
+  PASS  GET missing page -> 404 with header
+  PASS  404 page: first line after <body> is visible notice text
+  PASS  403 response carries header
+  PASS  500 response carries header
+  PASS  robots.txt -> 200 with header
+  PASS  robots.txt: notice comment present, no Allow/Disallow added
+  PASS  security.txt -> 200 with header
+  PASS  security.txt: Security-Testing field present once
+  PASS  check directory with slash -> 404 (no listing)
+  PASS  check directory without slash -> 404 (no redirect)
+  PASS  unknown code -> 404
+  PASS  published check -> 200 with header
+  PASS  published check: body is proof + LF
+  PASS  published check: Content-Type text/plain; charset=utf-8
+  PASS  published check: Cache-Control no-store
+  PASS  published check: no notice text in body
+  PASS  HEAD published check -> 200
+  PASS  check with trailing slash -> 404 (not 200, not a redirect)
+  PASS  code.txt is not served for code (no extension mapping)
+  PASS  PUT to check directory refused (4xx)
+  PASS  POST to check directory refused (4xx)
+  PASS  DELETE to check directory refused (4xx)
+  PASS  PATCH to check directory refused (4xx)
+  PASS  write probe created nothing
+  PASS  published check unchanged after writes
+  info  (info) malformed request: HTTP/1.1 400 Bad Request: malformed Host header; header absent
+
+0 failure(s)
