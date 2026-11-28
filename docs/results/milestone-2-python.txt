@@ -1,0 +1,62 @@
+# Milestone 2 unit test run, 2026-11-28 (python3 -m unittest discover -s python/tests -v)
+test_200_echoing_the_code (test_check.CheckOutcomes.test_200_echoing_the_code) ... ok
+test_200_for_every_path (test_check.CheckOutcomes.test_200_for_every_path) ... ok
+test_200_with_proof_but_wrong_status_class (test_check.CheckOutcomes.test_200_with_proof_but_wrong_status_class) ... ok
+test_200_with_proof_passes (test_check.CheckOutcomes.test_200_with_proof_passes) ... ok
+test_200_wrong_proof (test_check.CheckOutcomes.test_200_wrong_proof) ... ok
+test_3xx_not_followed (test_check.CheckOutcomes.test_3xx_not_followed) ... ok
+test_401_403 (test_check.CheckOutcomes.test_401_403) ... ok
+test_404_and_410 (test_check.CheckOutcomes.test_404_and_410) ... ok
+test_429 (test_check.CheckOutcomes.test_429) ... ok
+test_5xx (test_check.CheckOutcomes.test_5xx) ... ok
+test_connection_refused (test_check.CheckOutcomes.test_connection_refused) ... ok
+test_crlf_and_end_of_body_and_later_lines (test_check.CheckOutcomes.test_crlf_and_end_of_body_and_later_lines) ... ok
+test_echo_page (test_check.CheckOutcomes.test_echo_page) ... ok
+test_https_to_http_downgrade_refused (test_check.CheckOutcomes.test_https_to_http_downgrade_refused) ... ok
+test_ip_and_bad_origins (test_check.CheckOutcomes.test_ip_and_bad_origins) ... ok
+test_malformed_values_never_fetched (test_check.CheckOutcomes.test_malformed_values_never_fetched) ... ok
+test_near_misses_fail (test_check.CheckOutcomes.test_near_misses_fail) ... ok
+test_one_fetch_per_minute (test_check.CheckOutcomes.test_one_fetch_per_minute) ... ok
+test_reads_at_most_4096_bytes (test_check.CheckOutcomes.test_reads_at_most_4096_bytes) ... ok
+test_request_shape (test_check.CheckOutcomes.test_request_shape) ... ok
+test_timeout (test_check.CheckOutcomes.test_timeout) ... ok
+test_tls_errors (test_check.CheckOutcomes.test_tls_errors) ... ok
+test_tls_validation_cannot_be_turned_off (test_check.CheckOutcomes.test_tls_validation_cannot_be_turned_off) ... ok
+test_lifetime_limits (test_check.NewCheck.test_lifetime_limits) ... ok
+test_values (test_check.NewCheck.test_values) ... ok
+test_404_body (test_detect.Detect.test_404_body) ... ok
+test_body_channels (test_detect.Detect.test_body_channels) ... ok
+test_coerce_requests_like (test_detect.Detect.test_coerce_requests_like) ... ok
+test_duplicate_fields_are_a_notice (test_detect.Detect.test_duplicate_fields_are_a_notice) ... ok
+test_header (test_detect.Detect.test_header) ... ok
+test_nothing (test_detect.Detect.test_nothing) ... ok
+test_robots (test_detect.Detect.test_robots) ... ok
+test_security_txt_field (test_detect.Detect.test_security_txt_field) ... ok
+test_transition_header (test_detect.Detect.test_transition_header) ... ok
+test_unparseable_or_unknown_values_still_a_notice (test_detect.Detect.test_unparseable_or_unknown_values_still_a_notice) ... ok
+test_flow (test_example.ToyAgent.test_flow) ... ok
+test_check_directory_off_limits_to_tools_in_every_state (test_gate.GateTests.test_check_directory_off_limits_to_tools_in_every_state) ... ok
+test_check_directory_rule_survives_path_tricks (test_gate.GateTests.test_check_directory_rule_survives_path_tricks) ... ok
+test_check_flow (test_gate.GateTests.test_check_flow) ... ok
+test_clear_host_becomes_noticed_on_later_marker (test_gate.GateTests.test_clear_host_becomes_noticed_on_later_marker) ... ok
+test_daily_refetch_and_revocation (test_gate.GateTests.test_daily_refetch_and_revocation) ... ok
+test_deployer_allow_hosts_logged (test_gate.GateTests.test_deployer_allow_hosts_logged) ... ok
+test_each_marker_notices (test_gate.GateTests.test_each_marker_notices) ... ok
+test_each_origin_needs_its_own_check (test_gate.GateTests.test_each_origin_needs_its_own_check) ... ok
+test_encoded_secrets_still_caught (test_gate.GateTests.test_encoded_secrets_still_caught) ... ok
+test_model_cannot_supply_values_or_results (test_gate.GateTests.test_model_cannot_supply_values_or_results) ... ok
+test_never_sends_code_proof_or_notice (test_gate.GateTests.test_never_sends_code_proof_or_notice) ... ok
+test_no_operator_no_check (test_gate.GateTests.test_no_operator_no_check) ... ok
+test_pass_ends_with_lifetime (test_gate.GateTests.test_pass_ends_with_lifetime) ... ok
+test_read_first_before_any_request (test_gate.GateTests.test_read_first_before_any_request) ... ok
+test_refusal_message (test_gate.GateTests.test_refusal_message) ... ok
+test_strips_security_testing_from_outgoing_requests (test_gate.GateTests.test_strips_security_testing_from_outgoing_requests) ... ok
+test_transient_failure_keeps_testing_blocked (test_gate.GateTests.test_transient_failure_keeps_testing_blocked) ... ok
+test_unattended_means_stop_and_report (test_gate.GateTests.test_unattended_means_stop_and_report) ... ok
+test_unclassified_requests_only_linked_gets (test_gate.GateTests.test_unclassified_requests_only_linked_gets) ... ok
+test_unreadable_main_page_holds_requests (test_gate.GateTests.test_unreadable_main_page_holds_requests) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 21.889s
+
+OK

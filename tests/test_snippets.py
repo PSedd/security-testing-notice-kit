@@ -11,8 +11,8 @@ import unittest
 import xml.dom.minidom
 
 KIT = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(KIT / "tests"))
-from sfv import Token, parse_item  # noqa: E402
+sys.path.insert(0, str(KIT / "python/src"))
+from security_testing_notice.sfv import Token, parse_item  # noqa: E402
 
 SNIP = KIT / "snippets"
 PATH = "/.well-known/security-testing/"

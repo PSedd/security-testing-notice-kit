@@ -1,0 +1,18 @@
+# Copyright 2026 Peter Seddon
+# SPDX-License-Identifier: Apache-2.0
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "security-testing-notice"
+version = "0.1.0"
+description = "Tester-side library for the Security-Testing notice: detect the notice, run the check, gate agent requests."
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{ name = "Peter Seddon" }]
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]

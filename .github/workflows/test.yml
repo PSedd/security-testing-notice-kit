@@ -13,4 +13,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 -m unittest discover -s tests -v
+      - run: python3 -m unittest discover -s python/tests -v
       - run: python3 tests/servers/run.py

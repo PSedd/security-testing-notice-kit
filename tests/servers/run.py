@@ -20,8 +20,8 @@ import tempfile
 import time
 
 KIT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(KIT / "tests"))
-from sfv import Token, parse_item  # noqa: E402
+sys.path.insert(0, str(KIT / "python/src"))
+from security_testing_notice.sfv import Token, parse_item  # noqa: E402
 
 SNIP = KIT / "snippets"
 WORDING = (SNIP / "notice/notice.txt").read_text().strip()
