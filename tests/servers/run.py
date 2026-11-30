@@ -236,6 +236,10 @@ def run_checks(cl):
     row("check with trailing slash -> 404 (not 200, not a redirect)", r.status == 404, f"status {r.status}")
     r, _ = cl.req("GET", PATH + CODE_TXT)
     row("code.txt is not served for code (no extension mapping)", r.status == 404, f"status {r.status}")
+    for extra in (CODE + ".txt", CODE + "/x", "sub/dir/" + CODE):
+        r, _ = cl.req("GET", PATH + extra)
+        row(f"other path under the directory -> 404 ({extra.replace(CODE, '<code>')})", r.status == 404,
+            f"status {r.status}")
 
     # Writes must be refused and must not create anything.
     for method in ("PUT", "POST", "DELETE", "PATCH"):
