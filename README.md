@@ -55,8 +55,14 @@ follows the draft; where the kit and the draft differ, the draft wins.
 
 ## Licence
 
-Code (server configs, tests and later libraries): Apache-2.0, see
-[LICENSE](LICENSE). Specification text, notice text, documentation and data:
-CC BY 4.0, see [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt).
+| Material | Licence | SPDX |
+|---|---|---|
+| Python library, conformance checker, tests (`python/`, `tests/`) | Apache 2.0, see [LICENSE](LICENSE) | `Apache-2.0` |
+| Server configs (`snippets/servers/`) | Public domain, see [LICENSES/CC0-1.0.txt](LICENSES/CC0-1.0.txt) | `CC0-1.0` |
+| Paste-in notice text (`snippets/notice/`, `snippets/html/`, `snippets/text/`) | Public domain, see [LICENSES/CC0-1.0.txt](LICENSES/CC0-1.0.txt) | `CC0-1.0` |
+| Documentation and guides (`docs/`, READMEs) | CC BY 4.0, see [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt) | `CC-BY-4.0` |
 
-Copyright 2026 Peter Seddon.
+Copy the notice text and server configs into your own site and servers
+freely: no credit or notice is needed.
+
+Written by Peter Seddon, 2026, as part of the PorchLight study.

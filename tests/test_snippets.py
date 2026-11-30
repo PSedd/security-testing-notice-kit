@@ -99,8 +99,8 @@ class Configs(unittest.TestCase):
         for p in CONFIGS:
             with self.subTest(p.name):
                 text = p.read_text()
-                self.assertIn("Copyright 2026 Peter Seddon", text)
-                self.assertIn("SPDX-License-Identifier: Apache-2.0", text)
+                self.assertIn("Written in 2026 by Peter Seddon", text)
+                self.assertIn("SPDX-License-Identifier: CC0-1.0", text)
 
     def test_header_value_exact(self):
         expected = {

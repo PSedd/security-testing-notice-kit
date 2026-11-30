@@ -6,9 +6,10 @@ Paste-ready text for every channel of the Security-Testing notice, and server
 configs for the header and the check directory. See
 [docs/owner-guide.md](../docs/owner-guide.md) for where each one goes.
 
-The files in `notice/`, `html/` and `text/` are meant to be pasted as they
-are, so they carry no licence header; they are covered by CC BY 4.0 (see
-`LICENSES/`). Files in `servers/` are Apache-2.0 and say so at the top.
+Everything here is public domain (CC0 1.0, see `LICENSES/CC0-1.0.txt`):
+paste it into your site and servers as it is, with no credit or notice. The
+files in `notice/`, `html/` and `text/` carry no header so they can be pasted
+verbatim; files in `servers/` say CC0 at the top.
 
 | File | Channel |
 |---|---|

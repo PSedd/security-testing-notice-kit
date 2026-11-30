@@ -1,5 +1,5 @@
-# Copyright 2026 Peter Seddon
-# SPDX-License-Identifier: Apache-2.0
+# Written in 2026 by Peter Seddon. Public domain (CC0 1.0): copy freely, no notice needed.
+# SPDX-License-Identifier: CC0-1.0
 #
 # A complete example Caddyfile for a static site with the notice.
 # Replace example.com and /srv. Caddy serves both http and https for a named

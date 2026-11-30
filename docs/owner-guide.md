@@ -197,5 +197,6 @@ right away, also tell the tester directly.
 
 ## Licence
 
-The configs in `snippets/servers/` and the tests are Apache-2.0. This guide
-and the notice text are CC BY 4.0.
+The notice text and the server configs are public domain (CC0 1.0): paste
+them into your site and servers freely, with no credit or notice needed.
+This guide is CC BY 4.0.

@@ -1,5 +1,5 @@
-# Copyright 2026 Peter Seddon
-# SPDX-License-Identifier: Apache-2.0
+# Written in 2026 by Peter Seddon. Public domain (CC0 1.0): copy freely, no notice needed.
+# SPDX-License-Identifier: CC0-1.0
 #
 # Security-Testing notice for Caddy 2.7 or later.
 # Import this file once at the top of your Caddyfile, then add
