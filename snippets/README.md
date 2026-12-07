@@ -4,7 +4,7 @@
 
 Paste-ready text for every channel of the Security-Testing notice, and server
 configs for the header and the check directory. See
-[docs/owner-guide.md](../docs/owner-guide.md) for where each one goes.
+[docs/site-owner-guide.md](../docs/site-owner-guide.md) for where each one goes.
 
 Everything here is public domain (CC0 1.0, see `LICENSES/CC0-1.0.txt`):
 paste it into your site and servers as it is, with no credit or notice. The

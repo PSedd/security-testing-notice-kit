@@ -2,15 +2,24 @@
 
 <!-- Written by Peter Seddon, 2026. Licensed under CC BY 4.0. -->
 
-Snippets, a Python library and a conformance checker for the Security-Testing
-notice: a way for a website to say security testing is not authorized, and a
-check that lets the owner authorize one tester.
+What a user needs to publish the Security-Testing notice, such as the notice
+text and ready-made server configurations. The notice says security testing of
+the site is not authorized, and offers a check mechanism that lets the owner
+authorize the tester.
 
     Security-Testing: not-authorized; check="/.well-known/security-testing/"
 
-- `snippets/` – notice text and server configs (nginx, Apache, Caddy, Cloudflare Pages, IIS)
-- `python/` – tester library (`detect`, `check`, `Gate`) and conformance checker
-- `docs/` – [owner's guide](docs/owner-guide.md), [framework guide](docs/framework-guide.md), [conformance checker](docs/conformance.md)
+- `snippets/` – the notice text and server configs (nginx, Apache, Caddy,
+  Cloudflare Pages, IIS)
+- [`docs/site-owner-guide.md`](docs/site-owner-guide.md) – where each snippet
+  goes, and how to publish a check
+
+Optional:
+
+- `python/` – a library for testers and AI agent frameworks that detects the
+  notice and runs the check, and a conformance checker for sites and testers
+- [`docs/framework-guide.md`](docs/framework-guide.md),
+  [`docs/conformance.md`](docs/conformance.md) – guides for those
 
 ## Tests
 

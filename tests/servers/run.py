@@ -7,7 +7,7 @@ Usage: python3 tests/servers/run.py [nginx] [nginx-minimal] [apache] [apache-min
 
 Needs Docker. Each target starts the official image with the kit's snippet and
 an example docroot, then checks every response the notice and the check
-directory must produce. IIS cannot run here; see docs/owner-guide.md.
+directory must produce. IIS cannot run here; see docs/site-owner-guide.md.
 """
 import http.client
 import os

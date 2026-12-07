@@ -1,4 +1,4 @@
-# Owner's guide: the Security-Testing notice
+# Site owner's guide: the Security-Testing notice
 
 <!-- Copyright 2026 Peter Seddon. Licensed under CC BY 4.0. -->
 
