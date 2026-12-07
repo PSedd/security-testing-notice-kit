@@ -23,5 +23,4 @@ project's testing; purges and a redeploy didn't clear it. Removing a proof
 may not take effect at once. An engagement ends by its agreement, not by the
 file.
 
-Tested by the project on Cloudflare Pages. It can't be run in the kit's
-container tests.
+Tested by the project on Cloudflare Pages.

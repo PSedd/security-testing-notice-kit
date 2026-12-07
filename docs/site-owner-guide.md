@@ -81,7 +81,7 @@ Security-Testing: not-authorized; check="/.well-known/security-testing/"
 ```
 
 It must be sent on **every** response, including 404, 403 and 500 responses.
-It never changes when you publish a check. Ready-made configs, all tested:
+It never changes when you publish a check. Ready-made configs:
 
 - **nginx:** `snippets/servers/nginx/security-testing.conf`, or the shorter
   `security-testing-minimal.conf` used on the project site. Include it in
@@ -101,8 +101,7 @@ It never changes when you publish a check. Ready-made configs, all tested:
 - **Caddy 2.7 or later:** `snippets/servers/caddy/security-testing.caddy`,
   with `Caddyfile.example` showing how to import it.
 - **Cloudflare Pages:** `snippets/servers/cloudflare-pages/_headers`, plus a
-  `404.html`; see the README in that folder. Tested by the project on Pages,
-  not in the kit's containers.
+  `404.html`; see the README in that folder. Tested by the project on Pages.
 - **IIS:** `snippets/servers/iis/web.config`. **Not yet tested on IIS.** It
   follows Microsoft's documentation. Two known gaps: errors that http.sys
   sends before IIS sees the request carry no header, and without the URL

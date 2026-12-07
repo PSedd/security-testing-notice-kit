@@ -21,12 +21,6 @@ Optional:
 - [`docs/framework-guide.md`](docs/framework-guide.md),
   [`docs/conformance.md`](docs/conformance.md) – guides for those
 
-## Tests
-
-    python3 -m unittest discover -s tests
-    python3 -m unittest discover -s python/tests
-    python3 tests/servers/run.py    # needs Docker
-
 ## Licence
 
 Code: Apache-2.0 ([LICENSE](LICENSE)). Notice text and server configs: CC0 1.0.

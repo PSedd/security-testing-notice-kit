@@ -17,7 +17,3 @@ check(chk.origin, chk.code, chk.proof)   # CheckResult(passed, reason, status)
 
 See [docs/framework-guide.md](../docs/framework-guide.md) for the `Gate` and
 how to put it into an agent framework.
-
-Tests: `python3 -m unittest discover -s python/tests` (they start local
-HTTP and HTTPS servers on 127.0.0.1; the TLS files in `tests/data` exist
-for the tests only).

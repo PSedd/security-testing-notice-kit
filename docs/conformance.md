@@ -6,7 +6,7 @@
 cd python
 PYTHONPATH=src python3 -m security_testing_notice.conformance site https://example.com [--code C --proof P] [--no-write-probe] [--json]
 PYTHONPATH=src python3 -m security_testing_notice.conformance server --mode MODE --control /run/stn/control.sock [--host H --port 8080 --cert --key --log out.json]
-PYTHONPATH=src python3 -m security_testing_notice.conformance library --data tests/data
+PYTHONPATH=src python3 -m security_testing_notice.conformance library --data DIR   # DIR holds ca.pem, site.pem, site.key for site.test
 ```
 
 ## Site mode: for site owners
@@ -78,4 +78,3 @@ server's log alone:
   downgrade mode.
 
 `library` runs the kit's own Gate against every mode as a scripted agent.
-The test suite also runs naive testers to show the verifier catches them.
