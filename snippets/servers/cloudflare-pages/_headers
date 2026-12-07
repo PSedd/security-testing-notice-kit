@@ -1,0 +1,10 @@
+# Written in 2026 by Peter Seddon. Public domain (CC0 1.0): copy freely, no notice needed.
+# SPDX-License-Identifier: CC0-1.0
+# Security-Testing notice for Cloudflare Pages, as used on the project site.
+# Save as _headers next to 404.html in the folder you deploy. See README.md.
+/*
+  Security-Testing: not-authorized; check="/.well-known/security-testing/"
+
+/.well-known/security-testing/*
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-store

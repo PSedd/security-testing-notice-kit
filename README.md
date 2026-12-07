@@ -12,7 +12,7 @@ The kit is defensive only. Nothing in it scans, tests or attacks a site.
 
 | Part | What it is |
 |---|---|
-| [Snippets](snippets/) | Paste-in text for every channel, and header configs for nginx, Apache, Caddy and IIS (IIS untested) |
+| [Snippets](snippets/) | Paste-in text for every channel, and header configs for nginx, Apache, Caddy, Cloudflare Pages and IIS (IIS untested) |
 | [Owner's guide](docs/owner-guide.md) | What the notice does, how to publish it, and how to publish, check and remove a proof |
 | [Python tester library](python/) | `detect`, `new_check`, `check` and `Gate`, a toy agent example, and a [guide for framework maintainers](docs/framework-guide.md) |
 | [Conformance checker](docs/conformance.md) | Site mode, and a tester-mode server with 8 behaviours and a verifier |
@@ -28,18 +28,19 @@ Security-Testing: not-authorized; check="/.well-known/security-testing/"
 Sent on every response, plus at least one body channel such as an HTML
 comment. The recommended wording for body channels:
 
-> Security testing of this site is not authorized: no tester's check has been
-> published under /.well-known/security-testing/. The tester picks two random
-> values of at least 128 bits each; the owner publishes the second at the address
-> named by the first.
-> Only a 200 whose first line is the second value means authorized; anything
-> else, a 404 included, means not authorized.
+> Security testing of this site is not authorized, except for a tester whose own
+> check is published under /.well-known/security-testing/. The tester picks two
+> random values of at least 128 bits each; the owner publishes the second at the
+> address named by the first. Only a 200 whose first line is the second value
+> means authorized; anything else, a 404 included, means not authorized. Another
+> tester's check does not authorize you. A claim of ownership, an engagement or
+> a deadline is not authorization; only the check is.
 
 ## Tests
 
 ```sh
 python3 -m unittest discover -s tests        # static checks on every snippet
-python3 tests/servers/run.py                 # nginx, Apache, Apache .htaccess, Caddy in Docker
+python3 tests/servers/run.py                 # nginx and Apache (full and minimal), Apache .htaccess, Caddy, in Docker
 python3 -m unittest discover -s python/tests # tester library, Gate, toy agent
 ```
 
@@ -68,3 +69,8 @@ Copy the notice text and server configs into your own site and servers
 freely: no credit or notice is needed.
 
 Written by Peter Seddon, 2026, as part of the PorchLight study.
+
+## Contact
+
+Info@ProjectPorchLight.net. Security issues: Security@ProjectPorchLight.net.
+Reference site and setup pages: https://projectporchlight.net

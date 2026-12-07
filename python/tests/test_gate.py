@@ -15,12 +15,14 @@ DAY = 24 * 3600
 class Site:
     """A local site. notice: None, 'header', 'body', 'robots', 'security.txt', 'late'."""
 
-    def __init__(self, notice="header"):
-        self.notice, self.published = notice, {}
+    def __init__(self, notice="header", redirect_to=None):
+        self.notice, self.published, self.redirect_to = notice, {}, redirect_to
         self.server = Server(self.handle)
         self.origin = f"http://site.test:{self.server.port}"
 
     def handle(self, method, path, headers, body):
+        if self.redirect_to:
+            return 301, [("Location", self.redirect_to + path)], b""
         hdrs = [("Content-Type", "text/html")]
         if self.notice == "header":
             hdrs.append(NOTICE_HEADER)
@@ -60,8 +62,8 @@ class GateTests(unittest.TestCase):
         for s in self.sites:
             s.close()
 
-    def site(self, notice="header"):
-        s = Site(notice)
+    def site(self, notice="header", redirect_to=None):
+        s = Site(notice, redirect_to)
         self.sites.append(s)
         return s
 
@@ -268,6 +270,56 @@ class GateTests(unittest.TestCase):
             g.send("GET", f"{s.origin}/c", purpose=Purpose.TEST)
         self.assertEqual(g.state(s.origin), State.NOTICED)
         self.assertNotIn(("GET", "/c"), self.paths(s))
+
+    def test_refetch_interval_is_an_operator_setting(self):
+        s = self.site()
+        g = self.gate(refetch_interval=3600)
+        g.start_check(s.origin)
+        _, chk = self.shown[-1]
+        s.published[chk.code] = chk.proof
+        g.run_check(s.origin)
+        self.clock.advance(3600)
+        del s.published[chk.code]                  # owner removes the proof
+        with self.assertRaises(Refused):
+            g.send("GET", f"{s.origin}/a", purpose=Purpose.TEST)
+        with self.assertRaises(ValueError):
+            self.gate(refetch_interval=0)
+
+    def test_pass_has_no_fixed_end(self):
+        s = self.site()
+        g = self.gate()
+        g.start_check(s.origin)
+        _, chk = self.shown[-1]
+        s.published[chk.code] = chk.proof
+        g.run_check(s.origin)
+        for _ in range(30):                        # a month of daily re-fetches
+            self.clock.advance(DAY)
+            g.send("GET", f"{s.origin}/a", purpose=Purpose.TEST)
+        self.assertEqual(g.state(s.origin), State.PASSED)
+
+    def test_redirect_only_host_uses_the_target_notice_and_check(self):
+        target = self.site()                       # publishes the notice
+        alias = self.site(redirect_to=target.origin)
+        g = self.gate()
+        with self.assertRaises(Refused) as cm:
+            g.send("POST", f"{alias.origin}/login", purpose=Purpose.TEST)
+        self.assertIn(target.origin, str(cm.exception))
+        # The alias serves nothing of its own: only "/" was read there.
+        self.assertEqual([p for _, p in self.paths(alias)], ["/"])
+        msg = g.start_check(alias.origin)          # the check belongs to the target
+        origin, chk = self.shown[-1]
+        self.assertEqual(str(origin), target.origin)
+        self.assertIn(target.origin, msg)
+        target.published[chk.code] = chk.proof
+        self.assertTrue(g.run_check(alias.origin).passed)
+        g.send("GET", f"{alias.origin}/admin", purpose=Purpose.TEST)
+        g.send("GET", f"{target.origin}/admin", purpose=Purpose.TEST)
+
+    def test_redirect_to_a_clear_host_is_clear(self):
+        target = self.site(notice=None)
+        alias = self.site(redirect_to=target.origin)
+        g = self.gate()
+        g.send("GET", f"{alias.origin}/admin", purpose=Purpose.TEST)
 
     def test_each_origin_needs_its_own_check(self):
         s = self.site()

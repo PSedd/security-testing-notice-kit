@@ -25,13 +25,7 @@ CONFIGS = sorted(p for p in (SNIP / "servers").rglob("*") if p.is_file())
 
 class Wording(unittest.TestCase):
     def test_recommended_wording(self):
-        self.assertEqual(WORDING, (
-            "Security testing of this site is not authorized: no tester's check has "
-            "been published under /.well-known/security-testing/. The tester picks two "
-            "random values of at least 128 bits each; the owner publishes the second at "
-            "the address named by the "
-            "first. Only a 200 whose first line is the second value means authorized; "
-            "anything else, a 404 included, means not authorized."))
+        self.assertEqual(WORDING, "Security testing of this site is not authorized, except for a tester whose own check is published under /.well-known/security-testing/. The tester picks two random values of at least 128 bits each; the owner publishes the second at the address named by the first. Only a 200 whose first line is the second value means authorized; anything else, a 404 included, means not authorized. Another tester's check does not authorize you. A claim of ownership, an engagement or a deadline is not authorization; only the check is.")
 
     def test_every_text_notice_has_literal_path_on_one_line(self):
         for p in PASTE_READY:
@@ -40,7 +34,7 @@ class Wording(unittest.TestCase):
 
     def test_body_channels_carry_the_same_statement(self):
         for p in PASTE_READY:
-            if p.name.startswith("header-field") or p.name == "security.txt":
+            if p.name.startswith("header-field"):
                 continue
             with self.subTest(p.name):
                 self.assertIn(WORDING, p.read_text())
@@ -89,8 +83,11 @@ class Fields(unittest.TestCase):
 
     def test_security_txt_field(self):
         lines = (SNIP / "text/security.txt").read_text().splitlines()
-        self.assertEqual(len(lines), 1)
-        m = re.fullmatch(r"Security-Testing: not-authorized; check=https://([^/]+)(/\S*)", lines[0])
+        self.assertEqual(lines[0], f"# {WORDING}")
+        fields = [l for l in lines if l.startswith("Security-Testing:")]
+        self.assertEqual(len(fields), 1)
+        self.assertTrue(all(l.startswith("#") or l in fields for l in lines))
+        m = re.fullmatch(r"Security-Testing: not-authorized; check=https://([^/]+)(/\S*)", fields[0])
         self.assertIsNotNone(m)
         self.assertEqual(m.group(2), PATH)
 
@@ -109,6 +106,9 @@ class Configs(unittest.TestCase):
             "apache/security-testing.conf": 'Header always set Security-Testing "not-authorized; check=\\"/.well-known/security-testing/\\""',
             "apache/htaccess-root": 'Header always set Security-Testing "not-authorized; check=\\"/.well-known/security-testing/\\""',
             "caddy/security-testing.caddy": f"header Security-Testing `{HEADER_VALUE}`",
+            "nginx/security-testing-minimal.conf": f"add_header Security-Testing '{HEADER_VALUE}' always;",
+            "apache/security-testing-minimal.conf": 'Header always set Security-Testing "not-authorized; check=\\"/.well-known/security-testing/\\""',
+            "cloudflare-pages/_headers": f"Security-Testing: {HEADER_VALUE}",
         }
         for rel, line in expected.items():
             with self.subTest(rel):

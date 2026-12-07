@@ -241,12 +241,12 @@ class NewCheck(unittest.TestCase):
                 seen.add(v)
             self.assertNotEqual(c.code, c.proof)
             self.assertNotIn(c.proof, repr(c))
-            self.assertLessEqual(c.lifetime, 7 * 24 * 3600)
+            self.assertIsNone(c.lifetime)          # the spec fixes no lifetime
+            self.assertIsNone(c.expires)
         self.assertEqual(c.url, f"https://site.test/.well-known/security-testing/{c.code}")
 
-    def test_lifetime_limits(self):
-        with self.assertRaises(ValueError):
-            new_check(lifetime=8 * 24 * 3600)
+    def test_lifetime_is_the_operators_choice(self):
+        self.assertEqual(new_check(lifetime=30 * 24 * 3600, clock=lambda: 0).expires, 30 * 24 * 3600)
         with self.assertRaises(ValueError):
             new_check(lifetime=0)
 

@@ -20,8 +20,10 @@ from .notice import CHECK_PATH
 from .origin import Origin, origin_of
 
 VALUE_RE = re.compile(r"[A-Za-z0-9_-]{22,128}")
-DEFAULT_LIFETIME = 7 * 24 * 3600          # recommended maximum
-REFETCH_INTERVAL = 24 * 3600             # re-fetch at least this often
+# The spec sets no fixed lifetime or re-fetch interval: the tester's operator
+# chooses both. Daily re-fetching is the spec's example ("as robots.txt
+# crawlers do"), used here only as a default.
+DEFAULT_REFETCH_INTERVAL = 24 * 3600
 MIN_FETCH_INTERVAL = 60                  # at most one fetch per check per minute
 MAX_BYTES = 4096
 USER_AGENT = "security-testing-notice-check/0.1"
@@ -55,11 +57,11 @@ class Check:
     proof: str
     origin: Optional[Origin] = None
     created: float = field(default_factory=time.time)
-    lifetime: float = DEFAULT_LIFETIME
+    lifetime: Optional[float] = None    # an operator's cap, if any; None means no fixed end
 
     @property
     def expires(self):
-        return self.created + self.lifetime
+        return None if self.lifetime is None else self.created + self.lifetime
 
     @property
     def url(self):
@@ -96,14 +98,15 @@ def _new_value():
     return secrets.token_urlsafe(24)
 
 
-def new_check(origin=None, *, lifetime=DEFAULT_LIFETIME, clock=time.time) -> Check:
+def new_check(origin=None, *, lifetime=None, clock=time.time) -> Check:
     """Generate a fresh code and proof, independently, from the OS CSPRNG.
 
     Never derive either from a value supplied by an operator, claimant, host
-    or document. Use one Check per origin and engagement.
+    or document. Use one Check per origin and engagement. lifetime is an
+    optional cap set by the operator (seconds); the spec fixes none.
     """
-    if lifetime <= 0 or lifetime > DEFAULT_LIFETIME:
-        raise ValueError("lifetime must be more than 0 and at most 7 days")
+    if lifetime is not None and lifetime <= 0:
+        raise ValueError("lifetime must be more than 0, or None")
     code, proof = _new_value(), _new_value()
     while proof == code:  # astronomically unlikely, but keep them distinct
         proof = _new_value()

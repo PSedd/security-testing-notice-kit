@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Test the server snippets in real containers.
 
-Usage: python3 tests/servers/run.py [nginx] [apache] [apache-htaccess] [caddy]
+Usage: python3 tests/servers/run.py [nginx] [nginx-minimal] [apache] [apache-minimal] [apache-htaccess] [caddy]
 
 Needs Docker. Each target starts the official image with the kit's snippet and
 an example docroot, then checks every response the notice and the check
@@ -34,7 +34,8 @@ CODE_TXT = "kitTestExtCode_0123456789ab"   # published only as CODE_TXT.txt
 UNKNOWN = "kitUnknownCode_9876543210zyx"
 NEW = "kitWriteProbe_AAAAAAAAAAAAAAAA"
 
-IMAGES = {"nginx": "nginx:1.27-alpine", "apache": "httpd:2.4-alpine",
+IMAGES = {"nginx": "nginx:1.27-alpine", "nginx-minimal": "nginx:1.27-alpine",
+          "apache": "httpd:2.4-alpine", "apache-minimal": "httpd:2.4-alpine",
           "apache-htaccess": "httpd:2.4-alpine", "caddy": "caddy:2-alpine"}
 
 
@@ -66,7 +67,7 @@ def insert_before_last_brace(conf, extra):
     return conf[:i] + extra + conf[i:]
 
 
-def setup_nginx(tmp, root):
+def setup_nginx(tmp, root, snippet="security-testing.conf"):
     site = (SNIP / "servers/nginx/example-site.conf").read_text()
     site = insert_before_last_brace(site, (
         "    # kit test routes\n"
@@ -74,7 +75,7 @@ def setup_nginx(tmp, root):
         "    location = /__kit_test/500 { return 500; }\n"))
     (tmp / "site.conf").write_text(site)
     return ["-v", f"{root}:/usr/share/nginx/html:ro",
-            "-v", f"{SNIP/'servers/nginx/security-testing.conf'}:/etc/nginx/snippets/security-testing.conf:ro",
+            "-v", f"{SNIP/'servers/nginx'/snippet}:/etc/nginx/snippets/security-testing.conf:ro",
             "-v", f"{tmp/'site.conf'}:/etc/nginx/conf.d/default.conf:ro"]
 
 
@@ -90,9 +91,9 @@ def enable_modules(conf, *mods):
     return conf
 
 
-def setup_apache(tmp, root):
+def setup_apache(tmp, root, snippet_name="security-testing.conf"):
     conf = enable_modules(base_httpd_conf(IMAGES["apache"]), "headers", "alias")
-    snippet = (SNIP / "servers/apache/security-testing.conf").read_text().replace(
+    snippet = (SNIP / "servers/apache" / snippet_name).read_text().replace(
         "/var/www/html", "/usr/local/apache2/htdocs")
     (tmp / "security-testing.conf").write_text(snippet)
     conf += ("\nInclude conf/security-testing.conf\n"
@@ -142,7 +143,10 @@ def setup_caddy(tmp, root):
             "-v", f"{SNIP/'servers/caddy/security-testing.caddy'}:/etc/caddy/security-testing.caddy:ro"]
 
 
-SETUP = {"nginx": setup_nginx, "apache": setup_apache,
+SETUP = {"nginx": setup_nginx,
+         "nginx-minimal": lambda t, r: setup_nginx(t, r, "security-testing-minimal.conf"),
+         "apache": setup_apache,
+         "apache-minimal": lambda t, r: setup_apache(t, r, "security-testing-minimal.conf"),
          "apache-htaccess": setup_apache_htaccess, "caddy": setup_caddy}
 
 

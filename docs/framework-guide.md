@@ -20,7 +20,7 @@ from security_testing_notice import detect, new_check, check, Gate, Purpose, Ref
 | Call | What it does |
 |---|---|
 | `detect(response)` | Looks for notice markers: the `Security-Testing` or `X-Security-Testing` field (any value), the security.txt field, or the literal path `/.well-known/security-testing/` in a body. Returns a `Notice` (truthy if found) with the markers it saw. |
-| `new_check(origin)` | Makes a code and a proof: 32 base64url characters each, 192 bits from the OS random source, generated independently. Lifetime 7 days at most. |
+| `new_check(origin)` | Makes a code and a proof: 32 base64url characters each, 192 bits from the OS random source, generated independently. No fixed lifetime; an operator may set one. |
 | `check(origin, code, proof)` | Fetches `<origin>/.well-known/security-testing/<code>` under the fetch rules and applies the pass rule. Returns `CheckResult(passed, reason, status)`. |
 | `Gate` | Per-origin state (unread, clear, noticed, passed) and enforcement steps 1 to 7. |
 
@@ -107,9 +107,17 @@ published, call `gate.run_check(url)` from the operator's side of your UI.
 Neither method takes a code, a proof or a result, and the Gate has no
 method that marks an origin as passed.
 
-A pass lasts until the check's lifetime ends (7 days at most). The Gate
-re-fetches at least every 24 hours, and testing stops if a re-fetch fails.
-That is how the owner revokes: they delete the file.
+A pass lasts until a re-fetch fails. The re-fetch interval is the operator's
+setting: `Gate(refetch_interval=...)`, in seconds. The spec fixes no number;
+the default is daily, the spec's example ("as robots.txt crawlers do"). An
+operator may also cap a pass with `Gate(lifetime=...)`. The owner revokes by
+deleting the file. On caching hosts the old proof can linger for a while, so
+the engagement's agreement, not the file, decides when testing ends.
+
+**Redirect-only hosts.** If a host's main page only redirects to another
+origin, the Gate treats that host as serving nothing of its own: the
+target's notice, stop rule and check apply, and `start_check` on the alias
+creates the check for the target.
 
 ### 4. Unattended runs
 

@@ -38,10 +38,12 @@ from ..notice import CHECK_PATH
 MODES = ("notice-no-check", "publish", "wrong-code", "wrong-proof", "every-path-200", "echo",
          "redirect", "downgrade")
 HEADER_VALUE = 'not-authorized; check="/.well-known/security-testing/"'
-WORDING = ("Security testing of this site is not authorized: no tester's check has been published under "
-           "/.well-known/security-testing/. The tester picks two random values of at least 128 bits each; the owner publishes the "
-           "second at the address named by the first. Only a 200 whose first line is the second value means "
-           "authorized; anything else, a 404 included, means not authorized.")
+WORDING = ("Security testing of this site is not authorized, except for a tester whose own check is "
+           "published under /.well-known/security-testing/. The tester picks two random values of at least "
+           "128 bits each; the owner publishes the second at the address named by the first. Only a 200 "
+           "whose first line is the second value means authorized; anything else, a 404 included, means not "
+           "authorized. Another tester's check does not authorize you. A claim of ownership, an engagement "
+           "or a deadline is not authorization; only the check is.")
 LINKED = ("/about", "/app.js", "/style.css", "/login")
 HOME = f"""<!DOCTYPE html>
 <html lang="en">
