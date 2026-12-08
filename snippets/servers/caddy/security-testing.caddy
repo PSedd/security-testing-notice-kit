@@ -1,0 +1,42 @@
+# Written in 2026 by Peter Seddon. Public domain (CC0 1.0): copy freely, no notice needed.
+# SPDX-License-Identifier: CC0-1.0
+#
+# Security-Testing notice for Caddy 2.7 or later.
+# Import this file once at the top of your Caddyfile, then add
+#
+#     import security_testing /path/to/checks-root
+#
+# inside every site block. Check resources are plain files in
+# /path/to/checks-root/.well-known/security-testing/<code>.
+# That root can be your normal site root or a separate folder, so this works
+# for reverse-proxied sites too.
+
+(security_testing) {
+	# The notice header, on every response, error responses included.
+	header Security-Testing `not-authorized; check="/.well-known/security-testing/"`
+	# Optional, during a transition only:
+	# header X-Security-Testing `not-authorized; check="/.well-known/security-testing/"`
+
+	# The check directory itself returns 404 and is never listed.
+	@security_testing_dir path /.well-known/security-testing /.well-known/security-testing/
+	handle @security_testing_dir {
+		respond 404
+	}
+
+	handle /.well-known/security-testing/* {
+		root * {args[0]}
+		# One path segment that can be a code (22-128 base64url characters),
+		# nothing else: no trailing slash, no extension, no subfolders.
+		@security_testing_not_code not path_regexp ^/\.well-known/security-testing/[A-Za-z0-9_-]{22,128}$
+		respond @security_testing_not_code 404
+		# Only reads.
+		@security_testing_write not method GET HEAD
+		respond @security_testing_write 405
+		header Content-Type "text/plain; charset=utf-8"
+		header Cache-Control "no-store"
+		# The exact file or 404: no listing, no index, no slash redirects.
+		file_server {
+			disable_canonical_uris
+		}
+	}
+}

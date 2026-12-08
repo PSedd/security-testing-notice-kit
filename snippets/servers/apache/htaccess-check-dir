@@ -1,0 +1,13 @@
+# Written in 2026 by Peter Seddon. Public domain (CC0 1.0): copy freely, no notice needed.
+# SPDX-License-Identifier: CC0-1.0
+#
+# Save as <DocumentRoot>/.well-known/security-testing/.htaccess
+# Needs AllowOverride FileInfo Indexes Options Limit (or All).
+
+Options -Indexes -MultiViews
+DirectoryIndex disabled
+ForceType "text/plain; charset=utf-8"
+Header always set Cache-Control "no-store"
+<LimitExcept GET>
+    Require all denied
+</LimitExcept>

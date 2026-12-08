@@ -1,0 +1,11 @@
+# Written in 2026 by Peter Seddon. Public domain (CC0 1.0): copy freely, no notice needed.
+# SPDX-License-Identifier: CC0-1.0
+#
+# Security-Testing notice for Apache httpd 2.4, .htaccess form.
+# Save as <DocumentRoot>/.htaccess (merge with any existing one).
+# Needs AllowOverride FileInfo and mod_headers + mod_alias.
+# Responses Apache makes before reading .htaccess (some 400s, for example)
+# will not carry the header; the server-config form does not have that gap.
+
+Header always set Security-Testing "not-authorized; check=\"/.well-known/security-testing/\""
+RedirectMatch 404 "^/\.well-known/security-testing/?$"

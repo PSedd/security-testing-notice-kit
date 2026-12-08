@@ -1,0 +1,1 @@
+X-Security-Testing: not-authorized; check="/.well-known/security-testing/"

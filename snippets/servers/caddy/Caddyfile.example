@@ -1,0 +1,20 @@
+# Written in 2026 by Peter Seddon. Public domain (CC0 1.0): copy freely, no notice needed.
+# SPDX-License-Identifier: CC0-1.0
+#
+# A complete example Caddyfile for a static site with the notice.
+# Replace example.com and /srv. Caddy serves both http and https for a named
+# host; the header is sent on both.
+
+import /etc/caddy/security-testing.caddy
+
+example.com {
+	import security_testing /srv
+	root * /srv
+	file_server
+
+	# 404 page whose first body line is the notice (snippets/html/404.html).
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}
